@@ -1,5 +1,21 @@
 /*
 ================================================================================
+DDL Script: Create Bronze Tables
+================================================================================
+Script Purpose:
+    This script creates tables in the 'bronze' schema.
+
+    If a Bronze table already exists, it will be dropped and recreated.
+    Run this script to re-define the DDL structure of the Bronze tables.
+
+IMPORTANT:
+    Dropping and recreating tables permanently deletes all data currently
+    stored in those tables. Back up or reload the data after running this script.
+
+Platform: Azure SQL Database
+================================================================================
+/*
+================================================================================
 2. DROP EXISTING BRONZE TABLES
 ================================================================================
 */
