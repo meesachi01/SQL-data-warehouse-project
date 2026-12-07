@@ -1,72 +1,80 @@
+
 /*
 ================================================================================
 DDL Script: Create Bronze Tables
 ================================================================================
 Script Purpose:
-    This script creates tables in the 'bronze' schema.
+    This script creates tables in the 'bronze' schema for CRM and ERP data.
 
-    If a Bronze table already exists, it will be dropped and recreated.
-    Run this script to re-define the DDL structure of the Bronze tables.
+    Existing Bronze tables are dropped and recreated to redefine their
+    structure.
 
 IMPORTANT:
-    Dropping and recreating tables permanently deletes all data currently
-    stored in those tables. Back up or reload the data after running this script.
+    Dropping existing tables permanently deletes their data.
+    Run this script before loading the CSV files.
 
 Platform: Azure SQL Database
 ================================================================================
+*/
+
+
 /*
 ================================================================================
-2. DROP EXISTING BRONZE TABLES
+1. CREATE BRONZE SCHEMA
 ================================================================================
 */
 
--- Drop CRM tables if they already exist
-DROP TABLE IF EXISTS bronze.crm_cust_info;
-DROP TABLE IF EXISTS bronze.crm_prd_info;
-DROP TABLE IF EXISTS bronze.crm_sales_details;
-
--- Drop ERP tables if they already exist
-DROP TABLE IF EXISTS bronze.erp_loc_a101;
-DROP TABLE IF EXISTS bronze.erp_cust_az12;
-DROP TABLE IF EXISTS bronze.erp_px_cat_g1v2;
+IF SCHEMA_ID('bronze') IS NULL
+BEGIN
+    EXEC('CREATE SCHEMA bronze');
+END;
 GO
 
 
 /*
 ================================================================================
-3. CREATE CRM TABLES
+2. CREATE CRM TABLES
 ================================================================================
 */
 
--- CRM Customer Information
+-- Drop and recreate CRM Customer Information
+DROP TABLE IF EXISTS bronze.crm_cust_info;
+GO
+
 CREATE TABLE bronze.crm_cust_info
 (
     cst_id              INT,
     cst_key             NVARCHAR(50),
     cst_firstname       NVARCHAR(50),
     cst_lastname        NVARCHAR(50),
-    cst_material_status NVARCHAR(50),
+    cst_marital_status  NVARCHAR(50),
     cst_gndr            NVARCHAR(50),
     cst_create_date     DATE
 );
 GO
 
 
--- CRM Product Information
+-- Drop and recreate CRM Product Information
+DROP TABLE IF EXISTS bronze.crm_prd_info;
+GO
+
 CREATE TABLE bronze.crm_prd_info
 (
     prd_id          INT,
     prd_key         NVARCHAR(50),
-    prd_nm          NVARCHAR(50),
-    prd_cost        INT,
-    prd_line        NVARCHAR(50),
-    prd_start_dt    DATETIME,
-    prd_end_dt      DATETIME
+    prd_nm           NVARCHAR(50),
+    prd_cost         INT,
+    prd_line         NVARCHAR(50),
+    prd_start_dt     DATETIME,
+    prd_end_dt       DATETIME
 );
 GO
 
 
--- CRM Sales Details
+-- Drop and recreate CRM Sales Details
+DROP TABLE IF EXISTS bronze.crm_sales_details;
+GO
+
 CREATE TABLE bronze.crm_sales_details
 (
     sls_ord_num     NVARCHAR(50),
@@ -84,11 +92,14 @@ GO
 
 /*
 ================================================================================
-4. CREATE ERP TABLES
+3. CREATE ERP TABLES
 ================================================================================
 */
 
--- ERP Location Information
+-- Drop and recreate ERP Location Information
+DROP TABLE IF EXISTS bronze.erp_loc_a101;
+GO
+
 CREATE TABLE bronze.erp_loc_a101
 (
     cid     NVARCHAR(50),
@@ -97,7 +108,10 @@ CREATE TABLE bronze.erp_loc_a101
 GO
 
 
--- ERP Customer Information
+-- Drop and recreate ERP Customer Information
+DROP TABLE IF EXISTS bronze.erp_cust_az12;
+GO
+
 CREATE TABLE bronze.erp_cust_az12
 (
     cid     NVARCHAR(50),
@@ -107,7 +121,10 @@ CREATE TABLE bronze.erp_cust_az12
 GO
 
 
--- ERP Product Category Information
+-- Drop and recreate ERP Product Category Information
+DROP TABLE IF EXISTS bronze.erp_px_cat_g1v2;
+GO
+
 CREATE TABLE bronze.erp_px_cat_g1v2
 (
     id              NVARCHAR(50),
@@ -120,7 +137,7 @@ GO
 
 /*
 ================================================================================
-5. VERIFY BRONZE TABLES
+4. VERIFY BRONZE TABLES
 ================================================================================
 */
 
